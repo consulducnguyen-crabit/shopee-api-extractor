@@ -1,0 +1,22 @@
+# Captured traffic and generated exports — may contain secrets / personal data
+*.har
+*.har.json
+captures/
+exports/
+API_FULL.md
+API_INDEX.md
+API_MODULE_*.md
+metadata.json
+
+# Test / tooling artefacts
+node_modules/
+test-output/
+screenshots/
+*.png
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

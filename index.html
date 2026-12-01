@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Shopee API Documentation Extractor</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --text: #1d2330; --muted: #5d6677; --line: #e2e5eb;
+    --brand: #ee4d2d; --brand-dark: #c73d21; --ok: #1f8a4c; --warn: #b26a00; --err: #c0262d;
+    --ok-bg: #e8f6ee; --warn-bg: #fff4e0; --err-bg: #fdecec; --info-bg: #eef3fb;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: var(--bg); color: var(--text); }
+  header.top { background: var(--brand); color: #fff; padding: 18px 16px; }
+  header.top .wrap { max-width: 1180px; margin: 0 auto; }
+  header.top h1 { margin: 0; font-size: 1.35rem; }
+  header.top p { margin: 4px 0 0; opacity: .92; font-size: .92rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+  section.card > h2 { margin: 0 0 12px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+  .step { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; align-items: center; justify-content: center; font-size: .85rem; flex: none; }
+  .notice { border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; font-size: .9rem; }
+  .notice.info { background: var(--info-bg); border: 1px solid #cfdcf2; }
+  .notice.warn { background: var(--warn-bg); border: 1px solid #f1d39a; }
+  .notice.danger { background: var(--err-bg); border: 2px solid var(--err); color: #7d1015; font-weight: 600; }
+  .notice p { margin: 4px 0; }
+  .dropzone { border: 2px dashed #c4cad6; border-radius: var(--radius); padding: 22px 14px; text-align: center; background: #fafbfc; cursor: pointer; transition: border-color .15s, background .15s; }
+  .dropzone:focus-visible, .dropzone.drag { border-color: var(--brand); background: #fff5f2; outline: none; }
+  .dropzone strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  button, .btn { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--text); padding: 8px 12px; cursor: pointer; min-height: 38px; }
+  button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  button.primary:hover:not(:disabled) { background: var(--brand-dark); }
+  button.danger { color: var(--err); border-color: #efb7ba; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #f7a38f; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row.space { justify-content: space-between; }
+  ul.files { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+  ul.files li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .9rem; display: flex; gap: 8px; align-items: flex-start; }
+  ul.files li.ok { background: var(--ok-bg); border-color: #bfe3cd; }
+  ul.files li.partial { background: var(--warn-bg); border-color: #f1d39a; }
+  ul.files li.error { background: var(--err-bg); border-color: #f0b9bc; }
+  ul.files .fname { font-weight: 600; word-break: break-all; }
+  ul.files .fmsg { color: var(--muted); word-break: break-word; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fbfcfd; }
+  .stat .num { font-size: 1.45rem; font-weight: 700; }
+  .stat .lbl { color: var(--muted); font-size: .85rem; }
+  .muted { color: var(--muted); font-size: .88rem; }
+  .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .filters label, .field label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 3px; }
+  input[type=search], select { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #cdd2dc; border-radius: 8px; background: #fff; min-height: 38px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 10px; }
+  .checks label { display: inline-flex; gap: 6px; align-items: center; font-size: .92rem; cursor: pointer; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; min-height: 34px; }
+  .seg button[aria-pressed=true] { background: #1d2330; color: #fff; }
+  .list { display: grid; gap: 8px; }
+  details.ep { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  details.ep > summary { list-style: none; cursor: pointer; padding: 9px 10px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+  details.ep > summary::-webkit-details-marker { display: none; }
+  details.ep > summary::before { content: "▸"; color: var(--muted); }
+  details.ep[open] > summary::before { content: "▾"; }
+  .path { font-family: var(--mono); font-size: .88rem; word-break: break-all; flex: 1 1 260px; }
+  .badge { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #eef0f4; color: #333; font-family: var(--mono); white-space: nowrap; }
+  .m-GET { background: #e3f1ff; color: #0b5cad; } .m-POST { background: #e6f6ea; color: #17733d; }
+  .m-PUT { background: #fff1db; color: #93580a; } .m-PATCH { background: #f3e8ff; color: #6a2ea8; }
+  .m-DELETE { background: #fde5e6; color: #a51d24; } .m-OTHER { background: #eceff3; color: #444; }
+  .chip { font-size: .75rem; padding: 2px 7px; border-radius: 999px; background: #f1f2f5; color: #444; white-space: nowrap; }
+  .chip.inf { background: #fff4e0; color: #8a5300; }
+  .chip.s2 { background: var(--ok-bg); color: var(--ok); } .chip.s4, .chip.s5, .chip.s0 { background: var(--err-bg); color: var(--err); } .chip.s3 { background: var(--info-bg); color: #24508f; }
+  .ep-body { padding: 4px 12px 12px; border-top: 1px solid var(--line); }
+  .variant { border-left: 3px solid #f3b3a5; padding: 2px 0 2px 10px; margin: 12px 0; }
+  .variant h4 { margin: 4px 0 6px; font-size: .95rem; }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: .88rem; margin: 6px 0; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; word-break: break-all; font-family: var(--mono); font-size: .84rem; }
+  h5 { margin: 12px 0 4px; font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: .84rem; }
+  th, td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  th { background: #f7f8fa; font-weight: 600; }
+  td { font-family: var(--mono); word-break: break-all; min-width: 90px; }
+  pre { margin: 0; background: #1e2430; color: #e7ebf2; padding: 10px; border-radius: 6px; overflow: auto; max-height: 420px; font: .8rem/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; }
+  .trunc { font-size: .8rem; color: var(--warn); margin: 4px 0; }
+  .empty { padding: 22px 12px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; background: #fbfcfd; }
+  .export-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .modules { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .modules button { font-size: .85rem; min-height: 32px; padding: 5px 10px; }
+  #preview { max-height: 520px; }
+  .toast-area { position: fixed; right: 12px; bottom: 12px; left: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; z-index: 50; }
+  .toast { pointer-events: none; background: #1d2330; color: #fff; padding: 10px 14px; border-radius: 8px; max-width: 420px; font-size: .9rem; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+  .toast.err { background: var(--err); }
+  footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 8px 16px 28px; }
+  @media (max-width: 720px) {
+    .filters { grid-template-columns: 1fr 1fr; }
+    .filters .q { grid-column: 1 / -1; }
+    main { padding: 10px; }
+    section.card { padding: 12px; }
+    .kv { grid-template-columns: 1fr; gap: 0 0; }
+    .kv dt { margin-top: 4px; }
+  }
+  @media (max-width: 420px) {
+    .filters { grid-template-columns: 1fr; }
+    header.top h1 { font-size: 1.15rem; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Shopee API Documentation Extractor</h1>
+    <p>Phân tích tệp HAR/JSON đã ghi lại và xuất tài liệu Markdown/JSON thân thiện với AI — xử lý hoàn toàn trên trình duyệt.</p>
+  </div>
+</header>
+
+<main>
+  <div class="notice info" role="note">
+    <p><strong>🔒 Quyền riêng tư:</strong> Tệp của bạn chỉ được đọc trong bộ nhớ của trình duyệt này. Công cụ không tải dữ liệu lên bất kỳ máy chủ nào, không lưu vào localStorage/IndexedDB/cookie, và trang bị chặn mọi kết nối mạng bằng Content-Security-Policy. Đóng hoặc tải lại trang là dữ liệu biến mất.</p>
+    <p><strong>Giới hạn:</strong> Công cụ chỉ phân tích lưu lượng mạng <em>bạn đã ghi lại</em>. Nó không tự duyệt/crawl cây tài liệu Shopee, không đăng nhập, không vượt qua giới hạn truy cập và không đảm bảo đầy đủ so với tài liệu API chính thức.</p>
+  </div>
+
+  <!-- 1. Import -->
+  <section class="card" aria-labelledby="h-import">
+    <h2 id="h-import"><span class="step">1</span>Nhập tệp HAR / JSON</h2>
+    <input type="file" id="fileInput" class="visually-hidden" accept=".har,.json,application/json" multiple>
+    <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-describedby="dz-help">
+      <strong>Kéo &amp; thả tệp vào đây hoặc bấm để chọn</strong>
+      <span id="dz-help" class="muted">Hỗ trợ nhiều tệp <code>.har</code> và <code>.json</code> (HAR chuẩn <code>log.entries</code>, JSON có <code>entries</code>, <code>requests</code> hoặc mảng bản ghi).</span>
+    </div>
+    <div class="row space" style="margin-top:10px">
+      <div class="row">
+        <button type="button" class="primary" id="btnPick">Chọn tệp…</button>
+        <button type="button" class="danger" id="btnClear" disabled>Xoá toàn bộ dữ liệu</button>
+      </div>
+      <span class="muted" id="importSummary" aria-live="polite">Chưa nhập tệp nào.</span>
+    </div>
+    <ul class="files" id="fileList" aria-label="Trạng thái nhập tệp"></ul>
+  </section>
+
+  <!-- 2. Stats -->
+  <section class="card" aria-labelledby="h-stats">
+    <h2 id="h-stats"><span class="step">2</span>Thống kê</h2>
+    <div class="stats" id="stats"></div>
+    <p class="muted" id="dedupNote" style="margin:10px 0 0"></p>
+  </section>
+
+  <!-- 3. Filter & inspect -->
+  <section class="card" aria-labelledby="h-inspect">
+    <h2 id="h-inspect"><span class="step">3</span>Lọc &amp; xem endpoint đã ghi lại</h2>
+    <div class="filters">
+      <div class="q">
+        <label for="fSearch">Tìm theo URL, endpoint, module</label>
+        <input type="search" id="fSearch" placeholder="vd: get_item_list, product, /api/v2/…" autocomplete="off">
+      </div>
+      <div>
+        <label for="fModule">Module (suy luận)</label>
+        <select id="fModule"><option value="">Tất cả module</option></select>
+      </div>
+      <div>
+        <label for="fMethod">Phương thức HTTP</label>
+        <select id="fMethod">
+          <option value="">Tất cả</option>
+          <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+          <option value="OTHER">Khác (OTHER)</option>
+        </select>
+      </div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="fHideStatic" checked> Ẩn tài nguyên tĩnh (JS, CSS, ảnh, font, media)</label>
+      <label><input type="checkbox" id="fSanitize" checked> <strong>Ẩn dữ liệu nhạy cảm (khuyến nghị)</strong></label>
+    </div>
+    <div id="sanitizeWarn" class="notice danger" role="alert" hidden>
+      ⚠️ ĐÃ TẮT ẨN DỮ LIỆU NHẠY CẢM. Bản xem trước và mọi tệp xuất có thể chứa cookie, token, chữ ký, khoá API, mật khẩu, định danh tài khoản và dữ liệu cá nhân. Không chia sẻ các tệp này. Bật lại tuỳ chọn trên trước khi xuất để gửi cho người khác hoặc cho AI.
+    </div>
+    <div class="row space" style="margin-bottom:10px">
+      <div class="seg" role="group" aria-label="Chế độ xem">
+        <button type="button" id="viewEp" aria-pressed="true">Endpoint (đã gộp)</button>
+        <button type="button" id="viewRaw" aria-pressed="false">Bản ghi gốc</button>
+      </div>
+      <span class="muted" id="listSummary" aria-live="polite"></span>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button type="button" id="btnMore" hidden>Hiển thị thêm</button>
+    </div>
+  </section>
+
+  <!-- 4. Export -->
+  <section class="card" aria-labelledby="h-export">
+    <h2 id="h-export"><span class="step">4</span>Xem trước Markdown &amp; xuất tệp</h2>
+    <div id="sanitizeWarn2" class="notice danger" role="alert" hidden>
+      ⚠️ Ẩn dữ liệu nhạy cảm đang TẮT — tệp xuất sẽ chứa giá trị gốc.
+    </div>
+    <fieldset style="border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 10px">
+      <legend class="muted" style="padding:0 4px">Phạm vi xuất</legend>
+      <div class="checks" style="margin:0">
+        <label><input type="radio" name="scope" value="filtered" checked> Chỉ kết quả theo bộ lọc hiện tại</label>
+        <label><input type="radio" name="scope" value="all"> Toàn bộ dữ liệu đã nhập (bỏ qua mọi bộ lọc)</label>
+      </div>
+      <p class="muted" id="scopeInfo" style="margin:6px 0 0" aria-live="polite"></p>
+    </fieldset>
+    <div class="export-grid">
+      <button type="button" class="primary exp" id="expFull" disabled>Tải API_FULL.md</button>
+      <button type="button" class="exp" id="expIndex" disabled>Tải API_INDEX.md</button>
+      <button type="button" class="exp" id="expMeta" disabled>Tải metadata.json</button>
+    </div>
+    <div>
+      <span class="muted">Tệp Markdown theo từng module:</span>
+      <div class="modules" id="moduleBtns"><span class="muted">Chưa có dữ liệu.</span></div>
+    </div>
+    <p class="notice warn" style="margin-top:12px">Việc ẩn tự động dựa trên tên khoá và mẫu văn bản nên <strong>không thể đảm bảo</strong> đã loại bỏ mọi bí mật hay dữ liệu cá nhân. Hãy tự rà soát tệp xuất trước khi chia sẻ.</p>
+    <h3 style="font-size:1rem;margin:14px 0 6px">Xem trước API_FULL.md</h3>
+    <p class="trunc" id="previewNote" hidden></p>
+    <pre id="preview" tabindex="0" aria-label="Xem trước Markdown">Chưa có dữ liệu để xem trước.</pre>
+  </section>
+</main>
+<footer>Shopee API Documentation Extractor v1.1 · Công cụ độc lập, không liên kết với Shopee · Mọi xử lý diễn ra cục bộ.</footer>
+<div class="toast-area" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const APP_VERSION = '1.1.0';
+  const REDACTED = '[REDACTED]';
+  const PAGE_SIZE = 100;
+  const UI_BODY_LIMIT = 20000;      // characters shown per body in the inspector
+  const PREVIEW_LIMIT = 120000;     // characters shown in Markdown preview
+
+  // ---------- State (in memory only, never persisted) ----------
+  const state = {
+    files: [],      // {name, size, status, kind, message, imported, skipped}
+    records: [],    // normalised raw records
+    seq: 0,
+    sanitize: true,
+    view: 'endpoints',
+    shown: PAGE_SIZE,
+  };
+
+  // ---------- Helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'];
+  const methodGroup = (m) => (METHODS.includes(m) ? m : 'OTHER');
+
+  function toast(msg, isErr) {
+    const t = document.createElement('div');
+    t.className = 'toast' + (isErr ? ' err' : '');
+    t.textContent = msg;
+    $('toasts').appendChild(t);
+    setTimeout(() => t.remove(), 4200);
+  }
+
+  function safeDecode(s) { try { return decodeURIComponent(s.replace(/\+/g, ' ')); } catch (e) { return s; } }
+
+  function fmtBytes(n) {
+    if (!isFinite(n) || n < 0) return '';
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(1) + ' MB';
+  }
+
+  // cyrb53 string hash (non-cryptographic, used only for de-duplication fingerprints)
+  function hash(str) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36) + ':' + str.length;
+  }
+
+  // ---------- Sanitisation ----------
+  const SENSITIVE_HEADERS = new Set(['authorization', 'proxy-authorization', 'cookie', 'set-cookie', 'x-csrftoken', 'x-csrf-token', 'x-xsrf-token', 'x-api-key', 'x-auth-token', 'x-access-token']);
+  const SENSITIVE_EXACT = new Set(['auth', 'sign', 'sig', 'pwd', 'pass', 'pin', 'otp', 'key', 'sid', 'uid', 'ssn', 'csrf', 'xsrf', 'phone', 'mobile', 'address', 'fulladdress']);
+  const SENSITIVE_SUBSTR = ['token', 'secret', 'password', 'passwd', 'cookie', 'session', 'apikey', 'authorization', 'authkey', 'signature', 'credential', 'privatekey', 'partnerkey', 'accesskey', 'shopid', 'partnerid', 'merchantid', 'userid', 'accountid', 'sellerid', 'email', 'phonenumber', 'recipientaddress'];
+
+  function isSensitiveKey(k) {
+    const n = String(k == null ? '' : k).toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!n) return false;
+    if (SENSITIVE_EXACT.has(n)) return true;
+    for (const s of SENSITIVE_SUBSTR) if (n.includes(s)) return true;
+    return false;
+  }
+
+  function sanitizeText(input) {
+    if (input == null) return input;
+    let s = String(input);
+    // Header-like lines in free text: "Cookie: ...", "Authorization: ..."
+    s = s.replace(/^(\s*)(authorization|proxy-authorization|cookie|set-cookie|x-csrftoken|x-api-key)(\s*:\s*)(.+)$/gim, (m, a, k, sep) => a + k + sep + REDACTED);
+    // Bearer / Basic tokens
+    s = s.replace(/\b(Bearer|Basic|Token)\s+[A-Za-z0-9\-._~+\/]{6,}=*/g, '$1 ' + REDACTED);
+    // JWT-like strings
+    s = s.replace(/\beyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]*/g, REDACTED);
+    // key=value pairs (query strings, form bodies, cookie strings)
+    s = s.replace(/(^|[?&;,\s])([A-Za-z0-9_.\-\[\]%]+)=([^&;,\s"'<>]*)/g, (m, pre, k, v) => (v && isSensitiveKey(safeDecode(k)) ? pre + k + '=' + REDACTED : m));
+    // "key": "value" / 'key': value inside non-parseable JSON-ish text
+    s = s.replace(/(["'])([A-Za-z0-9_.\-]+)\1(\s*:\s*)("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^,}\]\s]+)/g, (m, q, k, sep) => (isSensitiveKey(k) ? q + k + q + sep + '"' + REDACTED + '"' : m));
+    // e-mail addresses
+    s = s.replace(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g, REDACTED);
+    // Long hex strings (signatures, hashes, session ids)
+    s = s.replace(/\b[a-fA-F0-9]{32,}\b/g, REDACTED);
+    return s;
+  }
+
+  function sanitizeJson(v) {
+    if (Array.isArray(v)) return v.map(sanitizeJson);
+    if (v && typeof v === 'object') {
+      const out = {};
+      for (const k of Object.keys(v)) {
+        if (isSensitiveKey(k) && v[k] !== null && v[k] !== '') out[k] = REDACTED;
+        else out[k] = sanitizeJson(v[k]);
+      }
+      return out;
+    }
+    if (typeof v === 'string') return sanitizeText(v);
+    return v;
+  }
+
+  function sanitizeUrl(u) {
+    if (!u) return u;
+    let s = String(u);
+    // user:pass@host
+    s = s.replace(/^([a-z][a-z0-9+.\-]*:\/\/)([^\/@\s]+)@/i, '$1' + REDACTED + '@');
+    const hashIdx = s.indexOf('#');
+    let frag = '';
+    if (hashIdx >= 0) { frag = s.slice(hashIdx); s = s.slice(0, hashIdx); }
+    const qIdx = s.indexOf('?');
+    if (qIdx >= 0) {
+      const base = s.slice(0, qIdx);
+      const qs = s.slice(qIdx + 1).split('&').map((pair) => {
+        const eq = pair.indexOf('=');
+        if (eq < 0) return pair;
+        const k = pair.slice(0, eq), v = pair.slice(eq + 1);
+        return isSensitiveKey(safeDecode(k)) && v ? k + '=' + REDACTED : k + '=' + sanitizeText(v);
+      }).join('&');
+      s = sanitizeText(base) + '?' + qs;
+    } else {
+      s = sanitizeText(s);
+    }
+    if (frag) frag = sanitizeText(frag);
+    return s + frag;
+  }
+
+  const S = {
+    url: (u) => (state.sanitize ? sanitizeUrl(u) : u),
+    header: (name, value) => {
+      if (!state.sanitize) return value;
+      if (SENSITIVE_HEADERS.has(String(name).toLowerCase()) || isSensitiveKey(name)) return value === '' ? '' : REDACTED;
+      return sanitizeText(value);
+    },
+    param: (name, value) => {
+      if (!state.sanitize) return value;
+      if (isSensitiveKey(name) && value !== '') return REDACTED;
+      return sanitizeText(value);
+    },
+  };
+
+  // ---------- Body handling ----------
+  function isTextualMime(m) {
+    m = String(m || '').toLowerCase();
+    return /^text\//.test(m) || /json|xml|javascript|ecmascript|x-www-form-urlencoded|graphql|yaml|csv|html|svg/.test(m);
+  }
+
+  function bytesLookTextual(bytes) {
+    const n = Math.min(bytes.length, 4096);
+    let bad = 0;
+    for (let i = 0; i < n; i++) {
+      const b = bytes[i];
+      if (b === 0) return false;
+      if (b < 9 || (b > 13 && b < 32)) bad++;
+    }
+    return n === 0 || bad / n < 0.05;
+  }
+
+  // Returns {mimeType, text, encoding, size, binary, note}
+  function makeBody(raw, mimeType, encoding, size) {
+    const body = { mimeType: mimeType || '', text: null, encoding: encoding || '', size: typeof size === 'number' ? size : null, binary: false, note: '' };
+    if (raw == null) return body;
+    if (typeof raw !== 'string') {
+      try { body.text = JSON.stringify(raw, null, 2); if (!body.mimeType) body.mimeType = 'application/json'; }
+      catch (e) { body.text = String(raw); }
+      return body;
+    }
+    if (String(encoding).toLowerCase() === 'base64') {
+      let bytes;
+      try {
+        const bin = atob(raw.replace(/\s+/g, ''));
+        bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      } catch (e) {
+        body.binary = true;
+        body.note = 'Nội dung base64 không hợp lệ — không giải mã được (base64 decode failed).';
+        return body;
+      }
+      if (isTextualMime(mimeType) || bytesLookTextual(bytes)) {
+        body.text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+        body.note = 'Đã giải mã từ base64 (decoded from base64).';
+      } else {
+        body.binary = true;
+        body.note = 'Dữ liệu nhị phân (' + fmtBytes(bytes.length) + ', base64) — không hiển thị (binary content omitted).';
+      }
+      return body;
+    }
+    body.text = raw;
+    return body;
+  }
+
+  function bodyPresent(b) { return !!b && (b.binary || (b.text != null && b.text !== '')); }
+
+  // Format a body for display/export. Returns {lang, text} or null
+  function formatBody(b) {
+    if (!b) return null;
+    if (b.binary) return { lang: '', text: b.note || 'Binary content omitted.' };
+    if (b.text == null || b.text === '') return null;
+    let t = b.text;
+    const trimmed = t.replace(/^﻿/, '').replace(/^\)\]\}',?\s*/, '').trim();
+    if (/^[\[{]/.test(trimmed)) {
+      try {
+        let obj = JSON.parse(trimmed);
+        if (state.sanitize) obj = sanitizeJson(obj);
+        return { lang: 'json', text: JSON.stringify(obj, null, 2) };
+      } catch (e) { /* fall through to text */ }
+    }
+    const mime = String(b.mimeType || '').toLowerCase();
+    if (mime.includes('x-www-form-urlencoded') || (/^[^\s=&]+=[^\s&]*(&[^\s=&]+=[^\s&]*)*$/.test(trimmed) && !trimmed.includes('\n'))) {
+      if (!state.sanitize) return { lang: '', text: t };
+      return { lang: '', text: trimmed.split('&').map((p) => { const i = p.indexOf('='); if (i < 0) return p; const k = p.slice(0, i), v = p.slice(i + 1); return isSensitiveKey(safeDecode(k)) && v ? k + '=' + REDACTED : k + '=' + sanitizeText(v); }).join('&') };
+    }
+    let lang = '';
+    if (mime.includes('xml')) lang = 'xml'; else if (mime.includes('html')) lang = 'html'; else if (mime.includes('javascript')) lang = 'javascript';
+    return { lang, text: state.sanitize ? sanitizeText(t) : t };
+  }
+
+  // ---------- Normalisation ----------
+  function headersToArray(h) {
+    if (!h) return [];
+    if (Array.isArray(h)) return h.filter((x) => x && x.name != null).map((x) => ({ name: String(x.name), value: x.value == null ? '' : String(x.value) }));
+    if (typeof h === 'object') return Object.keys(h).map((k) => ({ name: k, value: Array.isArray(h[k]) ? h[k].join(', ') : (h[k] == null ? '' : typeof h[k] === 'object' ? JSON.stringify(h[k]) : String(h[k])) }));
+    return [];
+  }
+
+  function headerValue(headers, name) {
+    const lc = name.toLowerCase();
+    const h = headers.find((x) => x.name.toLowerCase() === lc);
+    return h ? h.value : '';
+  }
+
+  function parseQuery(url) {
+    const out = [];
+    const q = url.indexOf('?');
+    if (q < 0) return out;
+    let qs = url.slice(q + 1);
+    const hi = qs.indexOf('#');
+    if (hi >= 0) qs = qs.slice(0, hi);
+    if (!qs) return out;
+    for (const pair of qs.split('&')) {
+      if (!pair) continue;
+      const i = pair.indexOf('=');
+      out.push(i < 0 ? { name: safeDecode(pair), value: '' } : { name: safeDecode(pair.slice(0, i)), value: safeDecode(pair.slice(i + 1)) });
+    }
+    return out;
+  }
+
+  function splitUrl(url) {
+    try {
+      const u = new URL(url);
+      let path = u.pathname.replace(/\/{2,}/g, '/');
+      if (path.length > 1) path = path.replace(/\/+$/, '');
+      return { origin: (u.protocol + '//' + u.host).toLowerCase(), host: u.host.toLowerCase(), path: path || '/', protocol: u.protocol };
+    } catch (e) {
+      const noQ = url.split(/[?#]/)[0];
+      return { origin: '', host: '', path: noQ || url, protocol: '' };
+    }
+  }
+
+  const STATIC_EXT = /\.(js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|bmp|woff2?|ttf|otf|eot|mp4|webm|mp3|wav|ogg)$/i;
+  function isStatic(rec) {
+    if (rec.protocol === 'data:' || rec.protocol === 'blob:' || rec.protocol === 'chrome-extension:') return true;
+    const m = String(rec.response.mimeType || '').toLowerCase();
+    if (/^(image|font|video|audio)\//.test(m) || m.includes('text/css') || m.includes('javascript') || m.includes('font-')) return true;
+    return STATIC_EXT.test(rec.path);
+  }
+
+  function inferModule(path, host) {
+    const segs = path.split('/').filter(Boolean).map(safeDecode);
+    const isVer = (s) => /^v\d+(\.\d+)*$/i.test(s);
+    const ai = segs.findIndex((s, j) => s.toLowerCase() === 'api' && segs[j + 1] && isVer(segs[j + 1]));
+    if (ai >= 0) {
+      const rest = segs.slice(ai + 2);
+      if (rest.length >= 2) return rest[0].toLowerCase();
+      if (rest.length === 1) return (rest[0].split(/[._]/)[0] || rest[0]).toLowerCase();
+    }
+    const meaningful = segs.filter((s) => !isVer(s) && s.toLowerCase() !== 'api');
+    if (meaningful.length >= 2) return meaningful[0].toLowerCase();
+    if (meaningful.length === 1) return STATIC_EXT.test(meaningful[0]) || meaningful[0].includes('.') ? '(root-files)' : meaningful[0].toLowerCase();
+    return host ? '(' + host + ')' : '(unknown)';
+  }
+
+  function num(v) { const n = Number(v); return isFinite(n) ? n : null; }
+
+  function normalizeEntry(e, fileName, idx) {
+    if (!e || typeof e !== 'object') return { error: 'mục không phải object' };
+    let url, method, reqHeaders, query, reqBody, status = null, statusText = '', respHeaders = [], respBody, timing = {}, explicitModule = '';
+
+    if (e.request && typeof e.request === 'object') {
+      // HAR entry
+      const rq = e.request, rs = (e.response && typeof e.response === 'object') ? e.response : {};
+      url = rq.url; method = rq.method;
+      reqHeaders = headersToArray(rq.headers);
+      query = Array.isArray(rq.queryString) && rq.queryString.length ? rq.queryString.map((q) => ({ name: String(q.name), value: q.value == null ? '' : String(q.value) })) : null;
+      const pd = rq.postData;
+      if (pd && typeof pd === 'object') {
+        let text = pd.text;
+        if ((text == null || text === '') && Array.isArray(pd.params) && pd.params.length) text = pd.params.map((p) => encodeURIComponent(p.name) + '=' + encodeURIComponent(p.value == null ? '' : p.value)).join('&');
+        reqBody = makeBody(text, pd.mimeType, pd.encoding);
+      } else reqBody = makeBody(null, '');
+      status = num(rs.status); statusText = rs.statusText || '';
+      respHeaders = headersToArray(rs.headers);
+      const c = rs.content || {};
+      respBody = makeBody(c.text, c.mimeType || headerValue(respHeaders, 'content-type'), c.encoding, num(c.size));
+      timing = { startedDateTime: e.startedDateTime || '', totalMs: num(e.time), timings: e.timings && typeof e.timings === 'object' ? e.timings : null };
+      explicitModule = e._module || '';
+    } else {
+      // Flat JSON record
+      url = e.url || e.request_url || e.requestUrl || e.href || e.uri;
+      method = e.method || e.httpMethod || e.http_method;
+      reqHeaders = headersToArray(e.headers || e.requestHeaders || e.request_headers);
+      query = Array.isArray(e.queryString) ? e.queryString : null;
+      const rawBody = e.body !== undefined ? e.body : e.postData !== undefined ? e.postData : e.requestBody !== undefined ? e.requestBody : e.request_body !== undefined ? e.request_body : e.payload !== undefined ? e.payload : e.data;
+      if (rawBody && typeof rawBody === 'object' && !Array.isArray(rawBody) && 'text' in rawBody && ('mimeType' in rawBody || 'encoding' in rawBody)) reqBody = makeBody(rawBody.text, rawBody.mimeType, rawBody.encoding);
+      else reqBody = makeBody(rawBody, headerValue(reqHeaders, 'content-type'));
+      const r = e.response;
+      let rawResp, rMime = e.mimeType || e.contentType || e.content_type || '', rEnc = '';
+      if (r && typeof r === 'object' && !Array.isArray(r)) {
+        status = num(r.status != null ? r.status : r.statusCode);
+        statusText = r.statusText || '';
+        respHeaders = headersToArray(r.headers);
+        const c = r.content && typeof r.content === 'object' ? r.content : null;
+        rawResp = c ? c.text : r.body !== undefined ? r.body : r.text !== undefined ? r.text : r.data;
+        rMime = rMime || r.mimeType || (c && c.mimeType) || headerValue(respHeaders, 'content-type');
+        rEnc = (c && c.encoding) || r.encoding || '';
+      } else {
+        rawResp = r !== undefined ? r : e.responseBody !== undefined ? e.responseBody : e.response_body;
+        respHeaders = headersToArray(e.responseHeaders || e.response_headers);
+        rMime = rMime || headerValue(respHeaders, 'content-type');
+      }
+      if (status == null) status = num(e.status != null ? e.status : e.statusCode != null ? e.statusCode : e.status_code);
+      respBody = makeBody(rawResp, rMime, rEnc);
+      timing = { startedDateTime: e.startedDateTime || e.timestamp || e.time_start || '', totalMs: num(e.time != null ? e.time : e.duration), timings: null };
+      explicitModule = e.module || e.category || '';
+    }
+
+    if (!url || typeof url !== 'string') return { error: 'thiếu URL' };
+    method = String(method || 'UNKNOWN').toUpperCase();
+    if (!query) query = parseQuery(url);
+    const parts = splitUrl(url);
+    const rec = {
+      id: ++state.seq, sourceFile: fileName, entryIndex: idx,
+      url, method, methodGroup: methodGroup(method),
+      origin: parts.origin, host: parts.host, path: parts.path, protocol: parts.protocol,
+      name: parts.path.split('/').filter(Boolean).pop() || parts.path,
+      query, requestHeaders: reqHeaders, requestBody: reqBody,
+      response: { status, statusText, headers: respHeaders, mimeType: respBody.mimeType || '', body: respBody },
+      timing,
+    };
+    if (explicitModule) { rec.module = String(explicitModule); rec.moduleInferred = false; }
+    else { rec.module = inferModule(parts.path, parts.host); rec.moduleInferred = true; }
+    rec.static = isStatic(rec);
+    return { rec };
+  }
+
+  // ---------- Import ----------
+  function detectEntries(json) {
+    if (json && typeof json === 'object' && !Array.isArray(json)) {
+      if (json.log && typeof json.log === 'object') {
+        if (Array.isArray(json.log.entries)) return { kind: 'HAR', list: json.log.entries };
+        return { error: 'Tệp có "log" nhưng thiếu mảng log.entries — không phải HAR hợp lệ.' };
+      }
+      if (Array.isArray(json.entries)) return { kind: 'JSON (entries)', list: json.entries };
+      if (Array.isArray(json.requests)) return { kind: 'JSON (requests)', list: json.requests };
+      if (json.data && typeof json.data === 'object' && Array.isArray(json.data.requests)) return { kind: 'JSON (data.requests)', list: json.data.requests };
+      return { error: 'Cấu trúc không được hỗ trợ. Cần một trong: log.entries (HAR), entries, requests, hoặc mảng bản ghi ở gốc.' };
+    }
+    if (Array.isArray(json)) return { kind: 'JSON (mảng)', list: json };
+    return { error: 'Nội dung JSON không phải object hoặc mảng.' };
+  }
+
+  async function importFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length) return;
+    let okCount = 0, errCount = 0, added = 0;
+    for (const f of files) {
+      const info = { name: f.name, size: f.size, status: 'error', kind: '', message: '', imported: 0, skipped: 0 };
+      state.files.push(info);
+      if (!/\.(har|json)$/i.test(f.name)) {
+        info.message = 'Định dạng không hỗ trợ — chỉ nhận .har hoặc .json.';
+        errCount++; continue;
+      }
+      let text;
+      try { text = await f.text(); }
+      catch (e) { info.message = 'Không đọc được tệp.'; errCount++; continue; }
+      if (!text.trim()) { info.message = 'Tệp rỗng.'; errCount++; continue; }
+      let json;
+      try { json = JSON.parse(text.replace(/^﻿/, '')); }
+      catch (e) { info.message = 'JSON không hợp lệ: ' + String(e && e.message || e).slice(0, 160); errCount++; continue; }
+      const det = detectEntries(json);
+      if (det.error) { info.message = det.error; errCount++; continue; }
+      info.kind = det.kind;
+      const reasons = {};
+      det.list.forEach((entry, i) => {
+        const r = normalizeEntry(entry, f.name, i + 1);
+        if (r.rec) { state.records.push(r.rec); info.imported++; }
+        else { info.skipped++; reasons[r.error] = (reasons[r.error] || 0) + 1; }
+      });
+      added += info.imported;
+      if (info.imported === 0) {
+        info.status = 'error';
+        info.message = det.list.length === 0 ? det.kind + ': không có mục nào trong tệp.' : det.kind + ': không nhập được mục nào (' + Object.entries(reasons).map(([k, v]) => v + ' mục ' + k).join('; ') + ').';
+        errCount++;
+      } else if (info.skipped) {
+        info.status = 'partial';
+        info.message = det.kind + ': nhập ' + info.imported + '/' + det.list.length + ' mục; bỏ qua ' + Object.entries(reasons).map(([k, v]) => v + ' mục (' + k + ')').join(', ') + '.';
+        okCount++;
+      } else {
+        info.status = 'ok';
+        info.message = det.kind + ': nhập ' + info.imported + ' mục.';
+        okCount++;
+      }
+    }
+    invalidate();
+    renderAll();
+    if (errCount && !okCount) toast('Không nhập được tệp nào (' + errCount + ' lỗi). Xem chi tiết ở danh sách tệp.', true);
+    else if (errCount) toast('Đã nhập ' + added + ' mục từ ' + okCount + ' tệp; ' + errCount + ' tệp lỗi.', true);
+    else toast('Đã nhập ' + added + ' mục từ ' + okCount + ' tệp.');
+  }
+
+  function clearAll() {
+    if (!state.files.length) return;
+    if (!window.confirm('Xoá toàn bộ dữ liệu đã nhập khỏi bộ nhớ trang?')) return;
+    state.files = []; state.records = []; state.shown = PAGE_SIZE;
+    $('fileInput').value = '';
+    $('fSearch').value = ''; $('fModule').value = ''; $('fMethod').value = '';
+    invalidate();
+    renderAll();
+    toast('Đã xoá toàn bộ dữ liệu.');
+  }
+
+  // ---------- De-duplication ----------
+  // Endpoint key: METHOD + origin + normalised path.
+  // Variant fingerprint: status + sorted query (minus volatile params) + request body + response body.
+  // Identical fingerprints are merged into one variant that keeps every occurrence (file + entry index).
+  const VOLATILE_PARAMS = new Set(['timestamp', 'ts', 't', '_t', '_', 'sign', 'signature', 'nonce', 'rnd', 'random', 'cb', 'cachebuster']);
+  let endpointCache = null;
+
+  function canonicalBody(b) {
+    if (!b) return '';
+    if (b.binary) return 'binary:' + (b.note || '');
+    if (b.text == null) return '';
+    const t = b.text.trim();
+    if (/^[\[{]/.test(t)) { try { return JSON.stringify(JSON.parse(t)); } catch (e) { /* ignore */ } }
+    return t;
+  }
+
+  function buildEndpoints() {
+    if (endpointCache) return endpointCache;
+    const map = new Map();
+    for (const r of state.records) {
+      const key = r.method + ' ' + r.origin + r.path;
+      let ep = map.get(key);
+      if (!ep) {
+        ep = { key, method: r.method, methodGroup: r.methodGroup, origin: r.origin, host: r.host, path: r.path, name: r.name, module: r.module, moduleInferred: r.moduleInferred, static: r.static, variants: [], vmap: new Map(), count: 0 };
+        map.set(key, ep);
+      }
+      const q = r.query.filter((p) => !VOLATILE_PARAMS.has(p.name.toLowerCase())).map((p) => p.name + '=' + p.value).sort().join('&');
+      const fp = hash([r.response.status, q, canonicalBody(r.requestBody), canonicalBody(r.response.body)].join('\u0001'));
+      let v = ep.vmap.get(fp);
+      if (!v) { v = { fingerprint: fp, records: [] }; ep.vmap.set(fp, v); ep.variants.push(v); }
+      v.records.push(r);
+      ep.count++;
+      if (!r.static) ep.static = false;
+    }
+    endpointCache = Array.from(map.values());
+    endpointCache.sort((a, b) => a.module.localeCompare(b.module) || a.path.localeCompare(b.path) || a.method.localeCompare(b.method));
+    return endpointCache;
+  }
+
+  function invalidate() { endpointCache = null; }
+
+  // ---------- Filtering ----------
+  function currentFilters() {
+    return { q: $('fSearch').value.trim().toLowerCase(), module: $('fModule').value, method: $('fMethod').value, hideStatic: $('fHideStatic').checked };
+  }
+
+  function filterDescription(f) {
+    const parts = [];
+    if (f.q) parts.push('search="' + f.q + '"');
+    if (f.module) parts.push('module=' + f.module);
+    if (f.method) parts.push('method=' + f.method);
+    if (f.hideStatic) parts.push('static assets hidden');
+    return parts.length ? parts.join(', ') : 'none';
+  }
+
+  function recordMatches(r, f) {
+    if (f.hideStatic && r.static) return false;
+    if (f.method && r.methodGroup !== f.method) return false;
+    if (f.module && r.module !== f.module) return false;
+    if (f.q) {
+      const hay = (S.url(r.url) + ' ' + r.path + ' ' + r.module + ' ' + r.method).toLowerCase();
+      if (!hay.includes(f.q)) return false;
+    }
+    return true;
+  }
+
+  function endpointMatches(ep, f) {
+    if (f.hideStatic && ep.static) return false;
+    if (f.method && ep.methodGroup !== f.method) return false;
+    if (f.module && ep.module !== f.module) return false;
+    if (f.q) {
+      const hay = (ep.path + ' ' + ep.module + ' ' + ep.method + ' ' + ep.host).toLowerCase();
+      if (hay.includes(f.q)) return true;
+      return ep.variants.some((v) => v.records.some((r) => S.url(r.url).toLowerCase().includes(f.q)));
+    }
+    return true;
+  }
+
+  function filteredEndpoints() { const f = currentFilters(); return buildEndpoints().filter((ep) => endpointMatches(ep, f)); }
+  function filteredRecords() { const f = currentFilters(); return state.records.filter((r) => recordMatches(r, f)); }
+  function exportScope() { return document.querySelector('input[name=scope]:checked').value; }
+  function exportEndpoints() { return exportScope() === 'all' ? buildEndpoints() : filteredEndpoints(); }
+
+  // ---------- Rendering ----------
+  function renderFiles() {
+    const ul = $('fileList');
+    ul.innerHTML = state.files.map((f) => {
+      const icon = f.status === 'ok' ? '✅' : f.status === 'partial' ? '⚠️' : '❌';
+      const label = f.status === 'ok' ? 'Thành công' : f.status === 'partial' ? 'Nhập một phần' : 'Lỗi';
+      return '<li class="' + f.status + '"><span aria-hidden="true">' + icon + '</span><div><div class="fname">' + esc(f.name) + ' <span class="muted">(' + esc(fmtBytes(f.size)) + ')</span></div><div class="fmsg"><span class="visually-hidden">' + label + ': </span>' + esc(f.message) + '</div></div></li>';
+    }).join('');
+    const ok = state.files.filter((f) => f.status !== 'error').length;
+    const err = state.files.length - ok;
+    $('importSummary').textContent = state.files.length ? ok + ' tệp nhập được, ' + err + ' tệp lỗi · ' + state.records.length + ' mục' : 'Chưa nhập tệp nào.';
+  }
+
+  function renderStats() {
+    const eps = buildEndpoints();
+    const modules = new Set(eps.map((e) => e.module));
+    const captured = state.records.filter((r) => bodyPresent(r.response.body)).length;
+    const variants = eps.reduce((s, e) => s + e.variants.length, 0);
+    const merged = state.records.length - variants;
+    const staticN = state.records.filter((r) => r.static).length;
+    const items = [
+      [state.records.length, 'Mục HAR/JSON đã nhập'],
+      [eps.length, 'Endpoint (method + URL)'],
+      [variants, 'Biến thể khác nhau'],
+      [modules.size, 'Module (suy luận)'],
+      [captured, 'Phản hồi có nội dung'],
+      [staticN, 'Tài nguyên tĩnh'],
+    ];
+    $('stats').innerHTML = items.map(([n, l]) => '<div class="stat"><div class="num">' + n + '</div><div class="lbl">' + l + '</div></div>').join('');
+    $('dedupNote').textContent = state.records.length
+      ? 'Gộp trùng: ' + state.records.length + ' mục → ' + eps.length + ' endpoint, ' + variants + ' biến thể. ' + merged + ' mục trùng hoàn toàn (cùng status, query, body và phản hồi; bỏ qua tham số biến động như timestamp/sign) đã được gộp nhưng vẫn giữ nguồn gốc (tệp + số thứ tự). Biến thể khác nhau được giữ riêng.'
+      : '';
+  }
+
+  function renderModuleOptions() {
+    const sel = $('fModule');
+    const cur = sel.value;
+    const mods = Array.from(new Set(state.records.map((r) => r.module))).sort();
+    sel.innerHTML = '<option value="">Tất cả module</option>' + mods.map((m) => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('');
+    sel.value = mods.includes(cur) ? cur : '';
+  }
+
+  function statusChip(st) {
+    if (st == null) return '<span class="chip">status ?</span>';
+    const c = st === 0 ? 's0' : 's' + String(st)[0];
+    return '<span class="chip ' + c + '">' + esc(st) + '</span>';
+  }
+
+  function tableHtml(rows, emptyText) {
+    if (!rows.length) return '<p class="muted">' + esc(emptyText) + '</p>';
+    return '<div class="tbl-wrap"><table><thead><tr><th scope="col">Tên</th><th scope="col">Giá trị</th></tr></thead><tbody>' +
+      rows.map((r) => '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.value) + '</td></tr>').join('') + '</tbody></table></div>';
+  }
+
+  function preHtml(fb, emptyText) {
+    if (!fb) return '<p class="muted">' + esc(emptyText) + '</p>';
+    let t = fb.text, note = '';
+    if (t.length > UI_BODY_LIMIT) { note = '<p class="trunc">Chỉ hiển thị ' + UI_BODY_LIMIT.toLocaleString('vi-VN') + '/' + t.length.toLocaleString('vi-VN') + ' ký tự. Tệp xuất chứa đầy đủ.</p>'; t = t.slice(0, UI_BODY_LIMIT); }
+    return note + '<pre>' + esc(t) + '</pre>';
+  }
+
+  function timingText(tm) {
+    if (!tm) return '';
+    const parts = [];
+    if (tm.totalMs != null && tm.totalMs >= 0) parts.push('tổng ' + Math.round(tm.totalMs * 10) / 10 + ' ms');
+    if (tm.timings) for (const k of ['blocked', 'dns', 'connect', 'ssl', 'send', 'wait', 'receive']) { const v = num(tm.timings[k]); if (v != null && v >= 0) parts.push(k + ' ' + Math.round(v * 10) / 10); }
+    return parts.join(', ');
+  }
+
+  function recordDetailHtml(r, occurrences) {
+    const occ = occurrences || [r];
+    const tm = timingText(r.timing);
+    let h = '<dl class="kv">' +
+      '<dt>URL</dt><dd>' + esc(S.url(r.url)) + '</dd>' +
+      '<dt>Status</dt><dd>' + esc(r.response.status == null ? 'không có' : r.response.status + (r.response.statusText ? ' ' + r.response.statusText : '')) + '</dd>' +
+      '<dt>Content type</dt><dd>' + esc(r.response.mimeType || 'không có') + '</dd>' +
+      '<dt>Module</dt><dd>' + esc(r.module) + (r.moduleInferred ? ' (suy luận từ đường dẫn)' : ' (từ dữ liệu nguồn)') + '</dd>' +
+      '<dt>Nguồn</dt><dd>' + esc(occ.map((o) => o.sourceFile + ' #' + o.entryIndex).join(', ')) + '</dd>' +
+      (r.timing.startedDateTime ? '<dt>Bắt đầu</dt><dd>' + esc(r.timing.startedDateTime) + '</dd>' : '') +
+      (tm ? '<dt>Thời gian</dt><dd>' + esc(tm) + '</dd>' : '') +
+      '</dl>';
+    h += '<h5>Query parameters</h5>' + tableHtml(r.query.map((p) => ({ name: p.name, value: S.param(p.name, p.value) })), 'Không có query parameter.');
+    h += '<h5>Request headers</h5>' + tableHtml(r.requestHeaders.map((x) => ({ name: x.name, value: S.header(x.name, x.value) })), 'Không có header trong dữ liệu.');
+    h += '<h5>Request body</h5>' + preHtml(formatBody(r.requestBody), 'Không có request body.');
+    h += '<h5>Captured response' + (r.response.body.note ? ' — ' + esc(r.response.body.note) : '') + '</h5>' + preHtml(formatBody(r.response.body), 'Không có nội dung phản hồi được ghi lại.');
+    return h;
+  }
+
+  function endpointSummaryHtml(ep) {
+    const statuses = Array.from(new Set(ep.variants.flatMap((v) => v.records.map((r) => r.response.status))));
+    return '<span class="badge m-' + ep.methodGroup + '">' + esc(ep.method) + '</span>' +
+      '<span class="path">' + esc(ep.path) + '</span>' +
+      '<span class="chip' + (ep.moduleInferred ? ' inf' : '') + '" title="' + (ep.moduleInferred ? 'Module suy luận theo heuristic từ đường dẫn' : 'Module lấy từ dữ liệu nguồn') + '">' + esc(ep.module) + (ep.moduleInferred ? ' · suy luận' : '') + '</span>' +
+      statuses.map(statusChip).join('') +
+      '<span class="chip">' + ep.variants.length + ' biến thể · ' + ep.count + ' lần</span>' +
+      (ep.host ? '<span class="chip">' + esc(ep.host) + '</span>' : '');
+  }
+
+  function renderList() {
+    const list = $('list');
+    const more = $('btnMore');
+    if (!state.records.length) {
+      list.innerHTML = '<div class="empty">Chưa có dữ liệu. Hãy nhập tệp HAR/JSON ở bước 1.</div>';
+      more.hidden = true; $('listSummary').textContent = '';
+      return;
+    }
+    const items = state.view === 'endpoints' ? filteredEndpoints() : filteredRecords();
+    const total = state.view === 'endpoints' ? buildEndpoints().length : state.records.length;
+    $('listSummary').textContent = 'Hiển thị ' + Math.min(items.length, state.shown) + '/' + items.length + ' ' + (state.view === 'endpoints' ? 'endpoint' : 'bản ghi') + ' khớp (tổng ' + total + ')';
+    if (!items.length) {
+      list.innerHTML = '<div class="empty">Không có ' + (state.view === 'endpoints' ? 'endpoint' : 'bản ghi') + ' nào khớp bộ lọc. Thử xoá từ khoá hoặc bỏ chọn "Ẩn tài nguyên tĩnh".</div>';
+      more.hidden = true; return;
+    }
+    const slice = items.slice(0, state.shown);
+    list.innerHTML = slice.map((it, i) => {
+      if (state.view === 'endpoints') return '<details class="ep" data-i="' + i + '"><summary>' + endpointSummaryHtml(it) + '</summary><div class="ep-body"></div></details>';
+      return '<details class="ep" data-i="' + i + '"><summary><span class="badge m-' + it.methodGroup + '">' + esc(it.method) + '</span><span class="path">' + esc(S.url(it.url)) + '</span>' + statusChip(it.response.status) + '<span class="chip">' + esc(it.sourceFile) + ' #' + it.entryIndex + '</span></summary><div class="ep-body"></div></details>';
+    }).join('');
+    list._items = slice;
+    more.hidden = items.length <= state.shown;
+    more.textContent = 'Hiển thị thêm (' + Math.min(PAGE_SIZE, items.length - state.shown) + ')';
+  }
+
+  function renderDetail(det) {
+    const body = det.querySelector('.ep-body');
+    if (body.dataset.done) return;
+    const it = $('list')._items[Number(det.dataset.i)];
+    if (!it) return;
+    if (state.view === 'endpoints') {
+      body.innerHTML = it.variants.map((v, i) => '<div class="variant"><h4>Biến thể ' + (i + 1) + '/' + it.variants.length + ' · ' + v.records.length + ' lần xuất hiện</h4>' + recordDetailHtml(v.records[0], v.records) + '</div>').join('');
+    } else {
+      body.innerHTML = recordDetailHtml(it);
+    }
+    body.dataset.done = '1';
+  }
+
+  function renderExportState() {
+    const has = state.records.length > 0;
+    const eps = has ? exportEndpoints() : [];
+    document.querySelectorAll('.exp').forEach((b) => { b.disabled = !has || !eps.length; });
+    $('btnClear').disabled = !state.files.length;
+    const all = has ? buildEndpoints().length : 0;
+    $('scopeInfo').textContent = !has ? 'Chưa có dữ liệu để xuất.'
+      : exportScope() === 'all' ? 'Tệp xuất sẽ chứa TOÀN BỘ ' + all + ' endpoint đã nhập (kể cả tài nguyên tĩnh), không áp dụng bộ lọc.'
+        : 'Tệp xuất sẽ chứa ' + eps.length + '/' + all + ' endpoint khớp bộ lọc hiện tại (' + filterDescription(currentFilters()) + ').';
+    const mb = $('moduleBtns');
+    if (!eps.length) { mb.innerHTML = '<span class="muted">' + (has ? 'Không có endpoint nào trong phạm vi xuất.' : 'Chưa có dữ liệu.') + '</span>'; }
+    else {
+      const mods = {};
+      eps.forEach((e) => { mods[e.module] = (mods[e.module] || 0) + 1; });
+      mb.innerHTML = Object.keys(mods).sort().map((m) => '<button type="button" data-module="' + esc(m) + '">' + esc(moduleFileName(m)) + ' (' + mods[m] + ')</button>').join('');
+    }
+    const off = !state.sanitize;
+    $('sanitizeWarn').hidden = !off; $('sanitizeWarn2').hidden = !off;
+  }
+
+  let previewTimer = null;
+  function schedulePreview() { clearTimeout(previewTimer); previewTimer = setTimeout(renderPreview, 200); }
+  function renderPreview() {
+    const pre = $('preview'), note = $('previewNote');
+    const eps = state.records.length ? exportEndpoints() : [];
+    if (!eps.length) { pre.textContent = state.records.length ? 'Không có endpoint nào trong phạm vi xuất.' : 'Chưa có dữ liệu để xem trước.'; note.hidden = true; return; }
+    const md = buildFullMarkdown(eps, { limit: PREVIEW_LIMIT });
+    pre.textContent = md.text;
+    note.hidden = !md.truncated;
+    note.textContent = md.truncated ? 'Bản xem trước chỉ hiển thị khoảng ' + PREVIEW_LIMIT.toLocaleString('vi-VN') + ' ký tự đầu. Tệp API_FULL.md tải về chứa đầy đủ dữ liệu.' : '';
+  }
+
+  function renderAll() {
+    renderFiles();
+    renderModuleOptions();
+    renderStats();
+    renderList();
+    renderExportState();
+    schedulePreview();
+  }
+
+  function onFilterChange() { state.shown = PAGE_SIZE; renderList(); renderExportState(); schedulePreview(); }
+
+  // ---------- Markdown generation ----------
+  function mdCell(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>');
+  }
+  function mdCode(v) {
+    const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+    const runs = s.match(/`+/g);
+    const n = runs ? Math.max.apply(null, runs.map((r) => r.length)) + 1 : 1;
+    const f = '`'.repeat(n);
+    return f + (n > 1 || /^`|`$/.test(s) ? ' ' + s + ' ' : s) + f;
+  }
+  function mdFence(text, lang) {
+    const runs = text.match(/`{3,}/g);
+    const n = runs ? Math.max.apply(null, runs.map((r) => r.length)) + 1 : 3;
+    const f = '`'.repeat(n);
+    return f + (lang || '') + '\n' + text + '\n' + f;
+  }
+  function mdTable(rows) {
+    if (!rows.length) return '_None captured._';
+    return '| Name | Value |\n|---|---|\n' + rows.map((r) => '| ' + mdCell(r.name) + ' | ' + mdCell(r.value) + ' |').join('\n');
+  }
+
+  function headerBlock(title, eps) {
+    const variants = eps.reduce((s, e) => s + e.variants.length, 0);
+    const occ = eps.reduce((s, e) => s + e.count, 0);
+    const scope = exportScope();
+    const lines = [
+      '# ' + title,
+      '',
+      '> Extracted locally from HAR/JSON. These records represent captured network traffic and are not necessarily a complete official API reference.',
+      '> Module names marked "(inferred)" are heuristics derived from URL paths, not official categories. No descriptions, schemas or parameters were added beyond what was captured.',
+      '',
+    ];
+    if (!state.sanitize) lines.push('> ⚠️ **SANITIZATION DISABLED** — this file may contain cookies, tokens, signatures, credentials and personal data. Do not share.', '');
+    else lines.push('> Sanitization: enabled. Sensitive values were replaced with `' + REDACTED + '` using key-name and pattern rules. Automatic redaction cannot guarantee every secret or personal detail is removed — review before sharing.', '');
+    lines.push(
+      '- Generated: ' + new Date().toISOString(),
+      '- Tool: Shopee API Documentation Extractor v' + APP_VERSION,
+      '- Scope: ' + (scope === 'all' ? 'all imported data' : 'filtered subset (filters: ' + filterDescription(currentFilters()) + ')'),
+      '- Source files: ' + (Array.from(new Set(eps.flatMap((e) => e.variants.flatMap((v) => v.records.map((r) => r.sourceFile))))).join(', ') || 'none'),
+      '- Endpoints: ' + eps.length + ' · Distinct variants: ' + variants + ' · Captured occurrences: ' + occ,
+      '- De-duplication: entries are grouped by METHOD + origin + path. Entries identical in status, query (ignoring volatile params such as timestamp/sign), request body and response body are merged into one variant; every occurrence is listed.',
+      ''
+    );
+    return lines.join('\n');
+  }
+
+  function recordMarkdown(r, occ, hl) {
+    const out = [];
+    const tm = timingText(r.timing).replace('tổng', 'total');
+    out.push(
+      '- Method: ' + mdCode(r.method),
+      '- URL: ' + mdCode(S.url(r.url)),
+      '- Status: ' + (r.response.status == null ? '_Unavailable_' : mdCode(r.response.status + (r.response.statusText ? ' ' + r.response.statusText : ''))),
+      '- Content type: ' + (r.response.mimeType ? mdCode(r.response.mimeType) : '_Unavailable_'),
+      '- Source file: ' + occ.map((o) => mdCode(o.sourceFile + ' #' + o.entryIndex)).join(', '),
+    );
+    if (r.timing.startedDateTime) out.push('- Started: ' + mdCode(r.timing.startedDateTime));
+    if (tm) out.push('- Timing (ms): ' + mdCode(tm));
+    out.push('');
+    out.push(hl + ' Query Parameters', '', mdTable(r.query.map((p) => ({ name: p.name, value: S.param(p.name, p.value) }))), '');
+    out.push(hl + ' Request Headers', '', mdTable(r.requestHeaders.map((x) => ({ name: x.name, value: S.header(x.name, x.value) }))), '');
+    const rb = formatBody(r.requestBody);
+    out.push(hl + ' Request Body', '', rb ? mdFence(rb.text, rb.lang) : '_None captured._', '');
+    const sb = formatBody(r.response.body);
+    out.push(hl + ' Captured Response', '');
+    if (r.response.body.note && !r.response.body.binary) out.push('_' + r.response.body.note + '_', '');
+    out.push(sb ? mdFence(sb.text, sb.lang) : '_No response body captured._', '');
+    return out.join('\n');
+  }
+
+  function endpointMarkdown(ep) {
+    const out = ['### ' + ep.method + ' ' + mdCode(ep.path), ''];
+    out.push('- Host: ' + (ep.host ? mdCode(ep.host) : '_Unavailable_'), '- Module: ' + mdCode(ep.module) + (ep.moduleInferred ? ' (inferred)' : ''), '- Variants: ' + ep.variants.length + ' · Occurrences: ' + ep.count, '');
+    if (ep.variants.length === 1) out.push(recordMarkdown(ep.variants[0].records[0], ep.variants[0].records, '####'));
+    else ep.variants.forEach((v, i) => out.push('#### Variant ' + (i + 1) + ' of ' + ep.variants.length + ' (' + v.records.length + ' occurrence' + (v.records.length > 1 ? 's' : '') + ')', '', recordMarkdown(v.records[0], v.records, '#####')));
+    return out.join('\n');
+  }
+
+  function groupByModule(eps) {
+    const g = new Map();
+    for (const e of eps) { if (!g.has(e.module)) g.set(e.module, []); g.get(e.module).push(e); }
+    return Array.from(g.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+  }
+
+  function buildFullMarkdown(eps, opts) {
+    const limit = opts && opts.limit;
+    const title = (opts && opts.title) || 'Shopee Open Platform API — Captured Documentation';
+    const parts = [headerBlock(title, eps)];
+    let size = parts[0].length, truncated = false;
+    const groups = groupByModule(eps);
+    if (!(opts && opts.noToc) && groups.length > 1) {
+      const toc = '## Modules\n\n' + groups.map(([m, list]) => '- ' + mdCode(m) + ' — ' + list.length + ' endpoint' + (list.length > 1 ? 's' : '')).join('\n') + '\n';
+      parts.push(toc); size += toc.length;
+    }
+    outer:
+    for (const [m, list] of groups) {
+      const inferred = list.every((e) => e.moduleInferred);
+      const h = '## Module: ' + m + (inferred ? ' (inferred)' : '') + '\n';
+      parts.push(h); size += h.length;
+      for (const ep of list) {
+        const s = endpointMarkdown(ep);
+        parts.push(s); size += s.length;
+        if (limit && size > limit) { truncated = true; break outer; }
+      }
+    }
+    let text = parts.join('\n');
+    if (truncated) text = text.slice(0, limit) + '\n\n… [preview truncated]';
+    return { text, truncated };
+  }
+
+  function buildIndexMarkdown(eps) {
+    const out = [headerBlock('Shopee Open Platform API — Captured Endpoint Index', eps)];
+    const groups = groupByModule(eps);
+    out.push('## Summary', '', '| Module | Endpoints | Occurrences |', '|---|---|---|');
+    groups.forEach(([m, list]) => out.push('| ' + mdCell(m) + ' | ' + list.length + ' | ' + list.reduce((s, e) => s + e.count, 0) + ' |'));
+    out.push('');
+    for (const [m, list] of groups) {
+      out.push('## ' + mdCell(m) + (list.every((e) => e.moduleInferred) ? ' (inferred)' : ''), '', '| Method | Endpoint | Host | Status | Variants | Occurrences |', '|---|---|---|---|---|---|');
+      for (const ep of list) {
+        const st = Array.from(new Set(ep.variants.flatMap((v) => v.records.map((r) => r.response.status == null ? 'n/a' : r.response.status)))).join(', ');
+        out.push('| ' + mdCell(ep.method) + ' | ' + mdCell(ep.path) + ' | ' + mdCell(ep.host) + ' | ' + mdCell(st) + ' | ' + ep.variants.length + ' | ' + ep.count + ' |');
+      }
+      out.push('');
+    }
+    return out.join('\n');
+  }
+
+  function jsonBody(b) {
+    if (!b) return null;
+    const fb = formatBody(b);
+    return { mimeType: b.mimeType || null, encoding: b.encoding || null, size: b.size, binary: b.binary, note: b.note || null, captured: bodyPresent(b), text: fb ? fb.text : null };
+  }
+
+  function buildMetadata(eps) {
+    const scope = exportScope();
+    const variants = eps.reduce((s, e) => s + e.variants.length, 0);
+    return {
+      tool: 'Shopee API Documentation Extractor',
+      version: APP_VERSION,
+      generatedAt: new Date().toISOString(),
+      notice: 'Records represent captured network traffic and are not necessarily a complete official API reference. Module names flagged moduleInferred=true are heuristics.',
+      scope: { type: scope, filters: scope === 'all' ? null : currentFilters() },
+      sanitization: { enabled: state.sanitize, marker: REDACTED, note: state.sanitize ? 'Key-name and pattern based redaction. It cannot guarantee removal of every secret or personal detail.' : 'DISABLED — output may contain sensitive data.' },
+      deduplication: { endpointKey: 'METHOD + origin + normalised path', variantKey: 'status + sorted query params (excluding volatile params) + request body + response body', volatileParamsIgnored: Array.from(VOLATILE_PARAMS) },
+      sourceFiles: state.files.map((f) => ({ name: f.name, size: f.size, status: f.status, kind: f.kind || null, importedEntries: f.imported, skippedEntries: f.skipped, message: f.message })),
+      stats: { endpoints: eps.length, variants, occurrences: eps.reduce((s, e) => s + e.count, 0), modules: new Set(eps.map((e) => e.module)).size, totalImportedEntries: state.records.length },
+      endpoints: eps.map((ep) => ({
+        key: ep.method + ' ' + (ep.host || '') + ep.path,
+        method: ep.method, host: ep.host || null, path: ep.path, name: ep.name,
+        module: ep.module, moduleInferred: ep.moduleInferred, staticAsset: ep.static,
+        variants: ep.variants.map((v) => {
+          const r = v.records[0];
+          return {
+            url: S.url(r.url),
+            status: r.response.status, statusText: r.response.statusText || null,
+            responseMimeType: r.response.mimeType || null,
+            queryParams: r.query.map((p) => ({ name: p.name, value: S.param(p.name, p.value) })),
+            requestHeaders: r.requestHeaders.map((x) => ({ name: x.name, value: S.header(x.name, x.value) })),
+            requestBody: jsonBody(r.requestBody),
+            response: jsonBody(r.response.body),
+            occurrences: v.records.map((o) => ({ file: o.sourceFile, entryIndex: o.entryIndex, url: S.url(o.url), startedDateTime: o.timing.startedDateTime || null, totalMs: o.timing.totalMs, timings: o.timing.timings })),
+          };
+        }),
+      })),
+    };
+  }
+
+  function moduleFileName(m) {
+    const slug = String(m).toLowerCase().replace(/[^a-z0-9_\-]+/g, '_').replace(/^_+|_+$/g, '') || 'unknown';
+    return 'API_MODULE_' + slug + '.md';
+  }
+
+  function download(name, text, mime) {
+    const blob = new Blob([text], { type: mime + ';charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Đã tạo ' + name + ' (' + fmtBytes(blob.size) + ')' + (state.sanitize ? '' : ' — CHƯA ẩn dữ liệu nhạy cảm!'), !state.sanitize);
+  }
+
+  function doExport(kind, module) {
+    const eps = exportEndpoints();
+    if (!eps.length) { toast('Không có dữ liệu trong phạm vi xuất.', true); return; }
+    try {
+      if (kind === 'full') download('API_FULL.md', buildFullMarkdown(eps).text, 'text/markdown');
+      else if (kind === 'index') download('API_INDEX.md', buildIndexMarkdown(eps), 'text/markdown');
+      else if (kind === 'meta') download('metadata.json', JSON.stringify(buildMetadata(eps), null, 2), 'application/json');
+      else if (kind === 'module') {
+        const sub = eps.filter((e) => e.module === module);
+        download(moduleFileName(module), buildFullMarkdown(sub, { title: 'Shopee Open Platform API — Module: ' + module, noToc: true }).text, 'text/markdown');
+      }
+    } catch (e) {
+      toast('Xuất tệp thất bại: ' + (e && e.message ? e.message : 'lỗi không xác định'), true);
+    }
+  }
+
+  // ---------- Events ----------
+  const input = $('fileInput'), dz = $('dropzone');
+  $('btnPick').addEventListener('click', () => input.click());
+  dz.addEventListener('click', () => input.click());
+  dz.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  input.addEventListener('change', () => { importFiles(input.files).then(() => { input.value = ''; }); });
+  ['dragenter', 'dragover'].forEach((t) => dz.addEventListener(t, (e) => { e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave', 'dragend'].forEach((t) => dz.addEventListener(t, () => dz.classList.remove('drag')));
+  dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('drag'); importFiles(e.dataTransfer && e.dataTransfer.files); });
+  // Prevent the browser from navigating away when a file is dropped outside the zone
+  window.addEventListener('dragover', (e) => e.preventDefault());
+  window.addEventListener('drop', (e) => e.preventDefault());
+
+  $('btnClear').addEventListener('click', clearAll);
+  $('fSearch').addEventListener('input', onFilterChange);
+  $('fModule').addEventListener('change', onFilterChange);
+  $('fMethod').addEventListener('change', onFilterChange);
+  $('fHideStatic').addEventListener('change', onFilterChange);
+  $('fSanitize').addEventListener('change', (e) => {
+    state.sanitize = e.target.checked;
+    renderList(); renderExportState(); schedulePreview();
+    toast(state.sanitize ? 'Đã bật ẩn dữ liệu nhạy cảm.' : 'CẢNH BÁO: đã tắt ẩn dữ liệu nhạy cảm.', !state.sanitize);
+  });
+  document.querySelectorAll('input[name=scope]').forEach((r) => r.addEventListener('change', () => { renderExportState(); schedulePreview(); }));
+  $('viewEp').addEventListener('click', () => { state.view = 'endpoints'; state.shown = PAGE_SIZE; $('viewEp').setAttribute('aria-pressed', 'true'); $('viewRaw').setAttribute('aria-pressed', 'false'); renderList(); });
+  $('viewRaw').addEventListener('click', () => { state.view = 'raw'; state.shown = PAGE_SIZE; $('viewRaw').setAttribute('aria-pressed', 'true'); $('viewEp').setAttribute('aria-pressed', 'false'); renderList(); });
+  $('btnMore').addEventListener('click', () => { state.shown += PAGE_SIZE; renderList(); });
+  $('list').addEventListener('toggle', (e) => { if (e.target.matches && e.target.matches('details.ep') && e.target.open) renderDetail(e.target); }, true);
+  $('expFull').addEventListener('click', () => doExport('full'));
+  $('expIndex').addEventListener('click', () => doExport('index'));
+  $('expMeta').addEventListener('click', () => doExport('meta'));
+  $('moduleBtns').addEventListener('click', (e) => { const b = e.target.closest('button[data-module]'); if (b) doExport('module', b.dataset.module); });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
